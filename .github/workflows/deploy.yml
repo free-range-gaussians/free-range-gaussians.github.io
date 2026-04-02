@@ -1,0 +1,37 @@
+name: Deploy FRG site
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-frg-site]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source site
+        uses: actions/checkout@v4
+        with:
+          repository: Ahanio/Ahanio.github.io
+          ref: master
+          path: source
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload FRG folder
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: source/free_range_gs
+
+      - name: Deploy
+        uses: actions/deploy-pages@v4
